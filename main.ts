@@ -9,7 +9,10 @@ const scene = "the agent bills $10,000 before breakfast";
 const escalation = "then hands $9,900 of it straight back";
 const punch = "to the humans who sell it tokens, GPUs, and power";
 
-const line = `${side}: ${scene}, ${escalation} ${punch}.`;
+const SETUP = `${side}: ${scene}, `;
+const REASON = `${escalation} ${punch}.`;
+
+const line = SETUP + REASON;
 
 // Gate: one line, 1–280 characters, UTF-8.
 if (line.length > 280) {
@@ -17,6 +20,10 @@ if (line.length > 280) {
 }
 if (line.length < 1 || line.trim().length === 0) {
   throw new Error("entry must not be empty");
+}
+// Exact-length guard: the entry is 156 chars; any drift is a bug, not a revision.
+if (line.length !== 156) {
+  throw new Error(`entry length drift: ${line.length} chars (expected 156)`);
 }
 if (line.includes("\n") || line.includes("\r")) {
   throw new Error("entry must be a single line");
